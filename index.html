@@ -793,7 +793,20 @@
     setInterval(render, 30000);
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js");
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        // #region agent log
+        fetch("http://127.0.0.1:7269/ingest/93a6ff5c-d56f-410d-b37c-e7fd1c11cd3d",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"26ba1f"},body:JSON.stringify({sessionId:"26ba1f",runId:"post-fix",hypothesisId:"C",location:"index.html:controllerchange",message:"reload after new worker",data:{build:"sw-debug-2"},timestamp:Date.now()})}).catch(()=>{});
+        // #endregion
+        location.reload();
+      });
+      navigator.serviceWorker.register("./sw.js").then((registration) => {
+        // #region agent log
+        fetch("http://127.0.0.1:7269/ingest/93a6ff5c-d56f-410d-b37c-e7fd1c11cd3d",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"26ba1f"},body:JSON.stringify({sessionId:"26ba1f",runId:"pre",hypothesisId:"C",location:"index.html:sw-register",message:"page registered worker",data:{build:"sw-debug-2",dressRows:document.querySelectorAll(".dress-row").length,hasWaiting:Boolean(registration.waiting),hasInstalling:Boolean(registration.installing),controller:navigator.serviceWorker.controller?navigator.serviceWorker.controller.scriptURL:null},timestamp:Date.now()})}).catch(()=>{});
+        // #endregion
+      }).catch(() => {});
     }
   </script>
 </body>
