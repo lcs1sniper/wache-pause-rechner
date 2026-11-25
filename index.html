@@ -212,6 +212,9 @@
       font-size: 13px;
     }
 
+    .dress-row > span { min-width: 0; }
+    .dress-row .switch { flex-shrink: 0; }
+
     .switch {
       --travel: 24px;
       display: flex;
@@ -469,9 +472,18 @@
       </label>
 
       <div class="dress-row">
-        <span>Umkleide nach jeder Schicht</span>
+        <span>Umkleide nach 1. Schicht</span>
         <label class="switch">
-          <input type="checkbox" id="dress" checked>
+          <input type="checkbox" id="dress-1" checked>
+          <span class="num left">10 min</span>
+          <span class="track"><span class="knob"></span></span>
+          <span class="num right">15 min</span>
+        </label>
+      </div>
+      <div class="dress-row">
+        <span>Umkleide nach 2. Schicht</span>
+        <label class="switch">
+          <input type="checkbox" id="dress-2" checked>
           <span class="num left">10 min</span>
           <span class="track"><span class="knob"></span></span>
           <span class="num right">15 min</span>
@@ -489,7 +501,8 @@
     const startTime = $("start-time");
     const svc2 = $("svc2");
     const zwischen = $("zwischen");
-    const dress = $("dress");
+    const dress1 = $("dress-1");
+    const dress2 = $("dress-2");
     const hasZwischen = $("has-zwischen");
     const zwischenBox = $("zwischen-box");
     const result = $("result");
@@ -680,8 +693,9 @@
       const remaining = minutesBetween(start, landing);
       const service2 = Number(svc2.value);
       const mid = hasZwischen.checked ? Number(zwischen.value) : 0;
-      const change = dress.checked ? 15 : 10;
-      const reserved = service2 + mid + change * 2;
+      const change1 = dress1.checked ? 15 : 10;
+      const change2 = dress2.checked ? 15 : 10;
+      const reserved = service2 + mid + change1 + change2;
       const restTotal = remaining - reserved;
       const shift = Math.floor(Math.floor(restTotal / 2) / 5) * 5;
       const leftover = restTotal - shift * 2;
@@ -693,15 +707,15 @@
 
       const t0 = start;
       const t1 = addMinutes(t0, shift);
-      const t2 = addMinutes(t1, change);
+      const t2 = addMinutes(t1, change1);
       const t3 = addMinutes(t2, mid);
       const t4 = addMinutes(t3, shift);
-      const t5 = addMinutes(t4, change);
+      const t5 = addMinutes(t4, change2);
       const t6 = addMinutes(t5, service2);
       const range = (a, b) => `${fmt(a, zone)} – ${fmt(b, zone)}`;
 
       const changeBlocks = mid
-        ? quietBlock("Umkleide", `Nach der 1. Schicht, ${durationLabel(change)}`, range(t1, t2)) +
+        ? quietBlock("Umkleide", `Nach der 1. Schicht, ${durationLabel(change1)}`, range(t1, t2)) +
           `<article class="block">
             <span class="dot"></span>
             <div>
@@ -710,7 +724,7 @@
             </div>
             <div class="when">${range(t2, t3)}<br><span style="font-weight:400;color:var(--muted)">${fmtDay(t2, zone)}</span></div>
           </article>`
-        : quietBlock("Umkleide / Schichtwechsel", durationLabel(change), range(t1, t2));
+        : quietBlock("Umkleide / Schichtwechsel", durationLabel(change1), range(t1, t2));
 
       result.innerHTML = `
         <div class="meta">
@@ -735,7 +749,7 @@
             </div>
             <div class="when">${range(t3, t4)}<br><span style="font-weight:400;color:var(--muted)">${durationLabel(shift)}</span></div>
           </article>
-          ${quietBlock("Umkleide", `Vor dem 2. Service, ${durationLabel(change)}`, range(t4, t5))}
+          ${quietBlock("Umkleide", `Vor dem 2. Service, ${durationLabel(change2)}`, range(t4, t5))}
           <article class="block">
             <span class="dot"></span>
             <div>
@@ -766,20 +780,6 @@
     const isIpad = /iPad/.test(ua) || (!isIphone && navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     if (standalone && isIpad) document.documentElement.classList.add("ipad-app");
     if (standalone && isIphone) document.documentElement.classList.add("iphone-app");
-
-    // #region agent log
-    const safeProbe = document.createElement("div");
-    safeProbe.style.cssText = "position:fixed;top:0;padding-top:env(safe-area-inset-top);visibility:hidden;pointer-events:none";
-    document.body.appendChild(safeProbe);
-    const displayMode = ["standalone", "fullscreen", "minimal-ui", "browser"].find((mode) => window.matchMedia(`(display-mode: ${mode})`).matches) || "unknown";
-    const headerEl = document.querySelector("header");
-    fetch("http://127.0.0.1:7269/ingest/93a6ff5c-d56f-410d-b37c-e7fd1c11cd3d",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"26ba1f"},body:JSON.stringify({sessionId:"26ba1f",runId:"pre",hypothesisId:"A-D",location:"index.html:iphone-detect",message:"pwa title detection",data:{standaloneMedia:window.matchMedia("(display-mode: standalone)").matches,navStandalone:window.navigator.standalone===true,displayMode,isIphone,isIpad,classes:document.documentElement.className,marginTop:headerEl?getComputedStyle(headerEl).marginTop:null,headerTop:headerEl?Math.round(headerEl.getBoundingClientRect().top):null,safeTop:parseFloat(getComputedStyle(safeProbe).paddingTop)||0,uaHasIphone:/iPhone/.test(ua),platform:navigator.platform,maxTouch:navigator.maxTouchPoints,build:"v11-debug"},timestamp:Date.now()})}).catch(()=>{});
-    if ("caches" in window) {
-      caches.keys().then((keys) => {
-        fetch("http://127.0.0.1:7269/ingest/93a6ff5c-d56f-410d-b37c-e7fd1c11cd3d",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"26ba1f"},body:JSON.stringify({sessionId:"26ba1f",runId:"pre",hypothesisId:"C",location:"index.html:sw-cache",message:"service worker caches",data:{caches:keys,controller:navigator.serviceWorker&&navigator.serviceWorker.controller?navigator.serviceWorker.controller.scriptURL:null,build:"v11-debug"},timestamp:Date.now()})}).catch(()=>{});
-      }).catch(()=>{});
-    }
-    // #endregion
 
     document.querySelectorAll(".switch").forEach(bindSwitch);
 

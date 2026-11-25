@@ -1,4 +1,4 @@
-const CACHE = "wpr-v11";
+const CACHE = "wpr-v12";
 const ASSETS = [
   "./",
   "./index.html",
