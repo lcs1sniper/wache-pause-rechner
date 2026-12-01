@@ -10,3 +10,4 @@
 {"sessionId":"26ba1f","runId":"pre","hypothesisId":"C","location":"index.html:sw-register","message":"page registered worker","data":{"build":"sw-debug-1","dressRows":2,"hasWaiting":false,"hasInstalling":false,"controller":"http://127.0.0.1:8765/sw.js"},"timestamp":1795645344405}
 {"sessionId":"26ba1f","runId":"pre","hypothesisId":"A","location":"sw.js:navigate","message":"network first","data":{"path":"/index.html","status":200,"strategy":"network"},"timestamp":1795645356237}
 {"sessionId":"26ba1f","runId":"pre","hypothesisId":"C","location":"index.html:sw-register","message":"page registered worker","data":{"build":"sw-debug-2","dressRows":2,"hasWaiting":false,"hasInstalling":false,"controller":"http://127.0.0.1:8765/sw.js"},"timestamp":1795645356251}
+{"sessionId":"26ba1f","runId":"pre","hypothesisId":"A","location":"sw.js:navigate","message":"network first","data":{"path":"/index.html","status":200,"strategy":"network"},"timestamp":1796129646538}

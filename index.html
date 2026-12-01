@@ -55,10 +55,90 @@
       pointer-events: none;
     }
 
+    .snow {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .snow span {
+      position: absolute;
+      top: -16px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+      animation: snow-fall linear infinite;
+    }
+
+    .snow span:nth-child(odd) { width: 3px; height: 3px; opacity: 0.55; }
+    .snow span:nth-child(3n) { width: 7px; height: 7px; opacity: 0.4; }
+
+    .snow span:nth-child(1) { left: 4%; animation-duration: 16s; animation-delay: -4s; }
+    .snow span:nth-child(2) { left: 12%; animation-duration: 19s; animation-delay: -11s; }
+    .snow span:nth-child(3) { left: 20%; animation-duration: 13s; animation-delay: -7s; }
+    .snow span:nth-child(4) { left: 28%; animation-duration: 21s; animation-delay: -2s; }
+    .snow span:nth-child(5) { left: 36%; animation-duration: 15s; animation-delay: -13s; }
+    .snow span:nth-child(6) { left: 45%; animation-duration: 18s; animation-delay: -6s; }
+    .snow span:nth-child(7) { left: 53%; animation-duration: 14s; animation-delay: -9s; }
+    .snow span:nth-child(8) { left: 61%; animation-duration: 22s; animation-delay: -1s; }
+    .snow span:nth-child(9) { left: 69%; animation-duration: 17s; animation-delay: -15s; }
+    .snow span:nth-child(10) { left: 77%; animation-duration: 12s; animation-delay: -5s; }
+    .snow span:nth-child(11) { left: 85%; animation-duration: 20s; animation-delay: -8s; }
+    .snow span:nth-child(12) { left: 93%; animation-duration: 16s; animation-delay: -12s; }
+    .snow span:nth-child(13) { left: 8%; animation-duration: 24s; animation-delay: -18s; }
+    .snow span:nth-child(14) { left: 57%; animation-duration: 23s; animation-delay: -16s; }
+    .snow span:nth-child(15) { left: 16%; animation-duration: 18s; animation-delay: -3s; }
+    .snow span:nth-child(16) { left: 33%; animation-duration: 15s; animation-delay: -10s; }
+    .snow span:nth-child(17) { left: 49%; animation-duration: 21s; animation-delay: -14s; }
+    .snow span:nth-child(18) { left: 64%; animation-duration: 13s; animation-delay: -6s; }
+    .snow span:nth-child(19) { left: 73%; animation-duration: 19s; animation-delay: -17s; }
+    .snow span:nth-child(20) { left: 88%; animation-duration: 17s; animation-delay: -9s; }
+    .snow span:nth-child(21) { left: 41%; animation-duration: 25s; animation-delay: -20s; }
+    .snow span:nth-child(22) { left: 96%; animation-duration: 14s; animation-delay: -4s; }
+
+    @keyframes snow-fall {
+      0% { transform: translate3d(0, -8vh, 0); }
+      100% { transform: translate3d(18px, 112vh, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow span { animation: none; }
+    }
+
     .wrap {
+      position: relative;
+      z-index: 1;
       width: min(720px, 100%);
       margin: 0 auto;
     }
+
+    .festive { position: relative; }
+
+    .sprig {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      width: 72px;
+      height: 72px;
+    }
+
+    .sprig i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 28c0 10 1 18 2 26' stroke='%235c3a24' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M40 32c-12-8-22-8-24-16 8 1 16 6 24 16z' fill='%23175c34'/%3E%3Cpath d='M40 32c12-8 22-8 24-16-8 1-16 6-24 16z' fill='%23267a46'/%3E%3Cpath d='M39 31c-8-14-6-22 2-26 1 8 1 16-2 26z' fill='%233e9a5c'/%3E%3Cpath d='M38 44c-14 4-22 14-18 22 7-3 14-10 18-22z' fill='%23164f2e'/%3E%3Cpath d='M42 44c14 4 22 14 18 22-7-3-14-10-18-22z' fill='%23256b3e'/%3E%3Cpath d='M40 46c-2 12 2 20 8 24-2-8-4-16-8-24z' fill='%23348852'/%3E%3Cpath d='M34 20c-7 1-11 6-8 10 5-1 8-5 8-10z' fill='%23b4232c'/%3E%3Cpath d='M46 20c7 1 11 6 8 10-5-1-8-5-8-10z' fill='%238e1c24'/%3E%3Ccircle cx='40' cy='22' r='1.8' fill='%23e2b15a'/%3E%3Ccircle cx='34' cy='40' r='3.4' fill='%23f7fbff'/%3E%3Ccircle cx='46' cy='39' r='3' fill='%23fff'/%3E%3Ccircle cx='40' cy='45' r='3.2' fill='%23f3f7ff'/%3E%3Ccircle cx='31' cy='46' r='2.2' fill='%23fff'/%3E%3Ccircle cx='49' cy='46' r='2.1' fill='%23f8fbff'/%3E%3Ccircle cx='38' cy='51' r='1.8' fill='%23fff'/%3E%3Ccircle cx='35' cy='40' r='1' fill='%23c5d0df'/%3E%3Ccircle cx='41' cy='45' r='.9' fill='%23c5d0df'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .sprig.a { top: 6px; left: 12px; width: 46px; height: 46px; }
+    .sprig.b { right: -8px; bottom: -16px; width: 42px; height: 42px; }
+    .sprig.b i { transform: scaleX(-1); }
+    .sprig.c { top: -34px; right: -4px; width: 44px; height: 44px; }
+    .sprig.d { left: -6px; bottom: -14px; width: 40px; height: 40px; }
+    .sprig.d i { transform: rotate(-16deg); }
 
     header {
       text-align: center;
@@ -426,11 +506,17 @@
   </style>
 </head>
 <body>
+  <div class="snow" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="wrap stack">
     <header>
       <h1>Wache-Pause-Rechner</h1>
     </header>
 
+    <div class="festive form">
     <section class="glass stack form-card">
       <label class="switch tz-switch" title="Zeitzone der Ankunft">
         <input type="checkbox" id="tz-utc" aria-label="Zeitzone: Deutsche Zeit oder UTC">
@@ -441,14 +527,9 @@
       <label class="field">Beginn Wache/Pause
         <input type="time" id="start-time" step="60">
       </label>
-      <div class="row">
-        <label class="field">Landezeit
-          <input type="time" id="land-time" step="60">
-        </label>
-        <label class="field">Ankunftsdatum
-          <input type="date" id="land-date">
-        </label>
-      </div>
+      <label class="field">Landezeit
+        <input type="time" id="land-time" step="60">
+      </label>
 
       <label class="check">
         <input type="checkbox" id="has-zwischen">
@@ -490,13 +571,19 @@
         </label>
       </div>
     </section>
+      <span class="sprig a" aria-hidden="true"><i></i></span>
+      <span class="sprig b" aria-hidden="true"><i></i></span>
+    </div>
 
-    <section class="glass stack" id="result"></section>
+    <div class="festive">
+      <section class="glass stack" id="result"></section>
+      <span class="sprig c" aria-hidden="true"><i></i></span>
+      <span class="sprig d" aria-hidden="true"><i></i></span>
+    </div>
   </div>
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const landDate = $("land-date");
     const landTime = $("land-time");
     const startTime = $("start-time");
     const svc2 = $("svc2");
@@ -509,7 +596,7 @@
 
     function pad(n) { return String(n).padStart(2, "0"); }
 
-    function todayParts(timeZone) {
+    function zonedParts(date, timeZone) {
       const parts = new Intl.DateTimeFormat("en-CA", {
         timeZone,
         year: "numeric",
@@ -518,12 +605,21 @@
         hour: "2-digit",
         minute: "2-digit",
         hourCycle: "h23"
-      }).formatToParts(new Date());
+      }).formatToParts(date);
       const get = (type) => parts.find((p) => p.type === type).value;
       return {
         date: `${get("year")}-${get("month")}-${get("day")}`,
         time: `${get("hour")}:${get("minute")}`
       };
+    }
+
+    function todayParts(timeZone) {
+      return zonedParts(new Date(), timeZone);
+    }
+
+    function clockMinutes(time) {
+      const [h, m] = time.split(":").map(Number);
+      return h * 60 + m;
     }
 
     function fromZoned(date, time, timeZone) {
@@ -656,7 +752,6 @@
 
     function initTimes() {
       const now = todayParts(tz());
-      if (!landDate.value) landDate.value = now.date;
       if (!startTime.value) startTime.value = now.time;
       if (!landTime.value) {
         const [h, m] = now.time.split(":").map(Number);
@@ -687,8 +782,9 @@
       let start = fromZoned(clock.date, startTime.value, zone);
       if (minutesBetween(start, now) > 12 * 60) start = addMinutes(start, 24 * 60);
 
-      let landing = fromZoned(landDate.value, landTime.value, zone);
-      if (landing <= start) landing = addMinutes(landing, 24 * 60);
+      const startDay = zonedParts(start, zone);
+      let landing = fromZoned(startDay.date, landTime.value, zone);
+      if (clockMinutes(landTime.value) < clockMinutes(startDay.time)) landing = addMinutes(landing, 24 * 60);
 
       const remaining = minutesBetween(start, landing);
       const service2 = Number(svc2.value);
@@ -762,7 +858,7 @@
             <span class="dot"></span>
             <div>
               <h2>Landung</h2>
-              <p>${zone === "UTC" ? "UTC" : "Deutsche Zeit"} · ${fmtDay(landing, zone)}</p>
+              <p>${zone === "UTC" ? "UTC" : "Deutsche Zeit"}</p>
             </div>
             <div class="when">${fmt(landing, zone)}<br><span style="font-weight:400;color:var(--muted)">${zone === "UTC" ? fmt(landing, "Europe/Berlin") + " DE" : fmt(landing, "UTC") + " UTC"}</span></div>
           </article>
@@ -797,16 +893,9 @@
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (refreshing) return;
         refreshing = true;
-        // #region agent log
-        fetch("http://127.0.0.1:7269/ingest/93a6ff5c-d56f-410d-b37c-e7fd1c11cd3d",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"26ba1f"},body:JSON.stringify({sessionId:"26ba1f",runId:"post-fix",hypothesisId:"C",location:"index.html:controllerchange",message:"reload after new worker",data:{build:"sw-debug-2"},timestamp:Date.now()})}).catch(()=>{});
-        // #endregion
         location.reload();
       });
-      navigator.serviceWorker.register("./sw.js").then((registration) => {
-        // #region agent log
-        fetch("http://127.0.0.1:7269/ingest/93a6ff5c-d56f-410d-b37c-e7fd1c11cd3d",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"26ba1f"},body:JSON.stringify({sessionId:"26ba1f",runId:"pre",hypothesisId:"C",location:"index.html:sw-register",message:"page registered worker",data:{build:"sw-debug-2",dressRows:document.querySelectorAll(".dress-row").length,hasWaiting:Boolean(registration.waiting),hasInstalling:Boolean(registration.installing),controller:navigator.serviceWorker.controller?navigator.serviceWorker.controller.scriptURL:null},timestamp:Date.now()})}).catch(()=>{});
-        // #endregion
-      }).catch(() => {});
+      navigator.serviceWorker.register("./sw.js");
     }
   </script>
 </body>
