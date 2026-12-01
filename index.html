@@ -116,7 +116,7 @@
       margin: 0 auto;
     }
 
-    .festive { position: relative; }
+    .festive { position: relative; isolation: isolate; }
 
     .sprig {
       position: absolute;
@@ -137,7 +137,7 @@
     .sprig.b { right: -8px; bottom: -16px; width: 42px; height: 42px; }
     .sprig.b i { transform: scaleX(-1); }
     .sprig.c { top: -34px; right: -4px; width: 44px; height: 44px; }
-    .sprig.d { left: -6px; bottom: -14px; width: 40px; height: 40px; }
+    .sprig.d { left: 10px; bottom: 10px; width: 40px; height: 40px; }
     .sprig.d i { transform: rotate(-16deg); }
 
     header {
@@ -886,6 +886,22 @@
 
     initTimes();
     render();
+    // #region agent log
+    requestAnimationFrame(() => {
+      const sprig = document.querySelector(".sprig.d");
+      const card = document.getElementById("result");
+      const box = (el) => { const r = el.getBoundingClientRect(); return { t: Math.round(r.top), l: Math.round(r.left), r: Math.round(r.right), b: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; };
+      const chain = [];
+      let node = sprig;
+      while (node && node !== document.documentElement) {
+        const cs = getComputedStyle(node);
+        chain.push({ tag: node.className || node.id || node.tagName, overflow: cs.overflow, overflowX: cs.overflowX, overflowY: cs.overflowY, radius: cs.borderRadius, filter: cs.backdropFilter || cs.webkitBackdropFilter || "" });
+        node = node.parentElement;
+      }
+      const land = [...document.querySelectorAll("#result h2")].find((el) => el.textContent.includes("Landung"));
+      fetch("http://127.0.0.1:7269/ingest/93a6ff5c-d56f-410d-b37c-e7fd1c11cd3d",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"26ba1f"},body:JSON.stringify({sessionId:"26ba1f",runId:"pre",hypothesisId:"A-E",location:"index.html:sprig-d",message:"bottom-left sprig geometry",data:{vw:innerWidth,vh:innerHeight,sprig:box(sprig),card:box(card),land:land?box(land):null,belowCard:box(sprig).b>box(card).b,leftOfCard:box(sprig).l<box(card).l,chain},timestamp:Date.now()})}).catch(()=>{});
+    });
+    // #endregion
     setInterval(render, 30000);
 
     if ("serviceWorker" in navigator) {
