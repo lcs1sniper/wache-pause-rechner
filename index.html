@@ -107,6 +107,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .snow span { animation: none; }
+      .dial-needle { transition: none; }
     }
 
     .wrap {
@@ -293,7 +294,81 @@
     }
 
     .dress-row > span { min-width: 0; }
-    .dress-row .switch { flex-shrink: 0; }
+
+    .dial {
+      --angle: 0deg;
+      position: relative;
+      width: 108px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .dial:has(input[value="10"]:checked) { --angle: -64deg; }
+    .dial:has(input[value="20"]:checked) { --angle: 64deg; }
+
+    .dial-face {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid var(--stroke);
+      pointer-events: none;
+    }
+
+    .dial-needle {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      transform: rotate(var(--angle));
+      transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.12);
+    }
+
+    .dial-needle::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      width: 4px;
+      height: 11px;
+      margin-left: -2px;
+      border-radius: 2px;
+      background: #1a2744;
+    }
+
+    .dial label {
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dial label:nth-of-type(1) { left: 0; }
+    .dial label:nth-of-type(2) { left: 50%; transform: translateX(-50%); }
+    .dial label:nth-of-type(3) { right: 0; }
+
+    .dial label:has(input:checked) { color: var(--text); font-weight: 590; }
+
+    .dial input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
 
     .switch {
       --travel: 24px;
@@ -554,21 +629,21 @@
 
       <div class="dress-row">
         <span>Umkleide nach 1. Schicht</span>
-        <label class="switch">
-          <input type="checkbox" id="dress-1" checked>
-          <span class="num left">10 min</span>
-          <span class="track"><span class="knob"></span></span>
-          <span class="num right">15 min</span>
-        </label>
+        <div class="dial" role="radiogroup" aria-label="Umkleide nach 1. Schicht, Minuten">
+          <span class="dial-face" aria-hidden="true"><span class="dial-needle"></span></span>
+          <label>10<input type="radio" name="dress-1" value="10" aria-label="10 Minuten"></label>
+          <label>15<input type="radio" name="dress-1" value="15" checked aria-label="15 Minuten"></label>
+          <label>20<input type="radio" name="dress-1" value="20" aria-label="20 Minuten"></label>
+        </div>
       </div>
       <div class="dress-row">
         <span>Umkleide nach 2. Schicht</span>
-        <label class="switch">
-          <input type="checkbox" id="dress-2" checked>
-          <span class="num left">10 min</span>
-          <span class="track"><span class="knob"></span></span>
-          <span class="num right">15 min</span>
-        </label>
+        <div class="dial" role="radiogroup" aria-label="Umkleide nach 2. Schicht, Minuten">
+          <span class="dial-face" aria-hidden="true"><span class="dial-needle"></span></span>
+          <label>10<input type="radio" name="dress-2" value="10" aria-label="10 Minuten"></label>
+          <label>15<input type="radio" name="dress-2" value="15" checked aria-label="15 Minuten"></label>
+          <label>20<input type="radio" name="dress-2" value="20" aria-label="20 Minuten"></label>
+        </div>
       </div>
     </section>
       <span class="sprig a" aria-hidden="true"><i></i></span>
@@ -588,8 +663,6 @@
     const startTime = $("start-time");
     const svc2 = $("svc2");
     const zwischen = $("zwischen");
-    const dress1 = $("dress-1");
-    const dress2 = $("dress-2");
     const hasZwischen = $("has-zwischen");
     const zwischenBox = $("zwischen-box");
     const result = $("result");
@@ -680,6 +753,10 @@
       if (h === 0) return `${m} min`;
       if (m === 0) return `${h} h`;
       return `${h} h ${pad(m)} min`;
+    }
+
+    function dressMinutes(name) {
+      return Number(document.querySelector(`input[name="${name}"]:checked`).value);
     }
 
     function tz() {
@@ -789,8 +866,8 @@
       const remaining = minutesBetween(start, landing);
       const service2 = Number(svc2.value);
       const mid = hasZwischen.checked ? Number(zwischen.value) : 0;
-      const change1 = dress1.checked ? 15 : 10;
-      const change2 = dress2.checked ? 15 : 10;
+      const change1 = dressMinutes("dress-1");
+      const change2 = dressMinutes("dress-2");
       const reserved = service2 + mid + change1 + change2;
       const restTotal = remaining - reserved;
       const shift = Math.floor(Math.floor(restTotal / 2) / 5) * 5;
