@@ -248,9 +248,60 @@
       height: 26px;
       margin-top: -9px;
       border-radius: 50%;
-      background: #fff;
+      background:
+        radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.75), transparent 40%),
+        conic-gradient(
+          #fff 0deg 20deg,
+          #d31224 20deg 40deg,
+          #fff 40deg 60deg,
+          #d31224 60deg 80deg,
+          #fff 80deg 100deg,
+          #d31224 100deg 120deg,
+          #fff 120deg 140deg,
+          #d31224 140deg 160deg,
+          #fff 160deg 180deg,
+          #d31224 180deg 200deg,
+          #fff 200deg 220deg,
+          #d31224 220deg 240deg,
+          #fff 240deg 260deg,
+          #d31224 260deg 280deg,
+          #fff 280deg 300deg,
+          #d31224 300deg 320deg,
+          #fff 320deg 340deg,
+          #d31224 340deg 360deg
+        );
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(5, 22, 77, 0.12);
+      border: 1px solid rgba(120, 16, 28, 0.35);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.75), transparent 40%),
+        conic-gradient(
+          #fff 0deg 20deg,
+          #d31224 20deg 40deg,
+          #fff 40deg 60deg,
+          #d31224 60deg 80deg,
+          #fff 80deg 100deg,
+          #d31224 100deg 120deg,
+          #fff 120deg 140deg,
+          #d31224 140deg 160deg,
+          #fff 160deg 180deg,
+          #d31224 180deg 200deg,
+          #fff 200deg 220deg,
+          #d31224 220deg 240deg,
+          #fff 240deg 260deg,
+          #d31224 260deg 280deg,
+          #fff 280deg 300deg,
+          #d31224 300deg 320deg,
+          #fff 320deg 340deg,
+          #d31224 340deg 360deg
+        );
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(120, 16, 28, 0.35);
     }
 
     .check {
@@ -333,7 +384,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .tri label:has(input:checked) { color: #14233f; }
+    .tri label:has(input:checked) { color: transparent; }
 
     .tri input {
       position: absolute;
@@ -396,7 +447,7 @@
     .tz-switch input:checked ~ .knob { --x: calc(100cqi - 26px - (100cqi / 2 - 26px) / 2); }
 
     .tz-switch input:not(:checked) ~ .num.left,
-    .tz-switch input:checked ~ .num.right { color: #14233f; }
+    .tz-switch input:checked ~ .num.right { color: transparent; }
 
     .track {
       width: 56px;
@@ -421,7 +472,29 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: #fff;
+      background:
+        radial-gradient(circle at 36% 32%, rgba(255, 255, 255, 0.75), transparent 40%),
+        conic-gradient(
+          #fff 0deg 20deg,
+          #d31224 20deg 40deg,
+          #fff 40deg 60deg,
+          #d31224 60deg 80deg,
+          #fff 80deg 100deg,
+          #d31224 100deg 120deg,
+          #fff 120deg 140deg,
+          #d31224 140deg 160deg,
+          #fff 160deg 180deg,
+          #d31224 180deg 200deg,
+          #fff 200deg 220deg,
+          #d31224 220deg 240deg,
+          #fff 240deg 260deg,
+          #d31224 260deg 280deg,
+          #fff 280deg 300deg,
+          #d31224 300deg 320deg,
+          #fff 320deg 340deg,
+          #d31224 340deg 360deg
+        );
+      border: 1px solid rgba(120, 16, 28, 0.35);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
       transform: translateX(var(--x));
       transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.12), width 0.18s ease, box-shadow 0.18s ease;
@@ -449,19 +522,27 @@
       padding: 8px 14px;
       background: rgba(255, 255, 255, 0.045);
       border-color: rgba(255, 255, 255, 0.12);
-      opacity: 0.68;
     }
+
+    .block.quiet h2,
+    .block.quiet p,
+    .block.quiet .when { opacity: 0.72; }
 
     .dot {
       width: 8px;
       height: 42px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.85);
+      background: repeating-linear-gradient(
+        118deg,
+        #d31224 0 3.5px,
+        #fff 3.5px 7px
+      );
+      box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.45);
     }
 
     .block.quiet .dot {
       height: 22px;
-      background: rgba(255, 255, 255, 0.4);
+      opacity: 1;
     }
 
     .block h2 {
